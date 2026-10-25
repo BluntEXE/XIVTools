@@ -70,7 +70,7 @@ assemble() {
     # Linux: bundle libdl.so (glibc 2.34+ merged libdl into libc; older .so refs still need it)
     if [[ "$rid" == linux* ]]; then
         local libdl
-        libdl="$(ldconfig -p 2>/dev/null | awk '/libdl\.so\.2.*x86-64/{print $NF; exit}')"
+        libdl="$(ldconfig -p 2>/dev/null | awk '/libdl\.so\.2.*x86-64/ && !f {print $NF; f=1}')"
         if [[ -f "$libdl" ]]; then
             cp "$libdl" "$base/app/libdl.so"
         fi
