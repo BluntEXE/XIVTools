@@ -11,6 +11,7 @@ Native mod manager for FFXIV on Linux. Uses xivModdingFramework to read and writ
 - **Material Editor** — edit `.mtrl` files: colorset rows, dye templates, color pickers for all channels
 - **Model Viewer** — preview any `.mdl` file with textures, rendered in OpenGL
 - **Model Import** — replace game models by importing `.obj`, `.fbx`, `.glb`, `.gltf`, or `.dae`
+- **Merge Models** — combine meshes from one mod's model into another's, for example ears onto a tail, and write the result as a new Penumbra mod (optionally a `.pmp`)
 - **Item Browser** — search the full FFXIV item database, open any item's textures, materials, or model
 - **File Search** — search all game file paths in the sqpack index
 - **File Override Inspector** — see all files in the active collection, which mod provides each, and at what priority

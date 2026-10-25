@@ -115,6 +115,19 @@
                 </Grid>
               </Button>
 
+              <Button Classes="nav" Command="{Binding NavigateToMergeModelsCommand}"
+                      Background="{Binding ActivePage, Converter={StaticResource ActiveBg}, ConverterParameter=mergemodels}">
+                <Grid ColumnDefinitions="4,32,*">
+                  <Border Grid.Column="0" Width="3" Height="32" CornerRadius="2"
+                          Background="{Binding ActivePage, Converter={StaticResource ActiveBorder}, ConverterParameter=mergemodels}"/>
+                  <material:MaterialIcon Grid.Column="1" Kind="SourceMerge"
+                                         Width="18" Height="18" VerticalAlignment="Center"
+                                         Foreground="{StaticResource TextSecondary}"/>
+                  <TextBlock Grid.Column="2" Text="Merge Models" VerticalAlignment="Center"
+                             Foreground="{StaticResource TextPrimary}"/>
+                </Grid>
+              </Button>
+
               <Button Classes="nav" Command="{Binding NavigateToItemBrowserCommand}"
                       Background="{Binding ActivePage, Converter={StaticResource ActiveBg}, ConverterParameter=items}">
                 <Grid ColumnDefinitions="4,32,*">
@@ -220,6 +233,9 @@
         </DataTemplate>
         <DataTemplate DataType="vm:ModelImportViewModel">
           <views:ModelImportView/>
+        </DataTemplate>
+        <DataTemplate DataType="vm:MergeModelsViewModel">
+          <views:MergeModelsView/>
         </DataTemplate>
         <DataTemplate DataType="vm:ModelViewerViewModel">
           <views:ModelViewerView/>

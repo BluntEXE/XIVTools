@@ -28,6 +28,7 @@ public partial class MainViewModel : ObservableObject
     public ModelViewerViewModel    ModelViewer    { get; }
     public ConflictViewModel        Conflicts      { get; }
     public ModelImportViewModel     ModelImport    { get; }
+    public MergeModelsViewModel     MergeModels    { get; }
     public FileSearchViewModel      FileSearch     { get; }
     [ObservableProperty] private string _activeCollection = "Loading...";
     [ObservableProperty] private bool   _showCollectionPicker;
@@ -45,6 +46,7 @@ public partial class MainViewModel : ObservableObject
         ModelViewer    = new ModelViewerViewModel(this);
         Conflicts      = new ConflictViewModel(this);
         ModelImport    = new ModelImportViewModel(this);
+        MergeModels    = new MergeModelsViewModel(this);
         FileSearch     = new FileSearchViewModel(this);
         Texture        = new TextureViewModel(this);
         ItemBrowser    = new ItemBrowserViewModel(this);
@@ -116,6 +118,7 @@ public partial class MainViewModel : ObservableObject
 
     [RelayCommand] public void NavigateToFileSearch()    { CurrentPage = FileSearch;    ActivePage = "filesearch";   }
     [RelayCommand] public void NavigateToModelImport()   { CurrentPage = ModelImport;   ActivePage = "modelimport";  }
+    [RelayCommand] public void NavigateToMergeModels()   { CurrentPage = MergeModels;   ActivePage = "mergemodels";  }
 
     // Re-init after settings change
     public async System.Threading.Tasks.Task Reinitialize()
